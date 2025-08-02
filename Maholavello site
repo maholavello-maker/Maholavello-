@@ -1,0 +1,108 @@
+// Maholavello Online Store - React Frontend
+// Tech: React + TailwindCSS + Shadcn UI + Stripe + M-Pesa placeholder
+
+import React, { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { ShoppingCart } from "lucide-react";
+
+const products = [
+  {
+    id: 1,
+    name: "Wooden Sink",
+    price: 25000,
+    image: "/images/wooden-sink.jpg",
+  },
+  {
+    id: 2,
+    name: "Wooden Toilet Seat",
+    price: 3500,
+    image: "/images/wooden-seat.jpg",
+  },
+  {
+    id: 3,
+    name: "Folding Chair",
+    price: 3000,
+    image: "/images/folding-chair.jpg",
+  },
+  {
+    id: 4,
+    name: "Folding Dining Set",
+    price: 36000,
+    image: "/images/dining-set.jpg",
+  },
+  {
+    id: 5,
+    name: "Wooden Cutlery Set",
+    price: 2500,
+    image: "/images/cutlery.jpg",
+  },
+];
+
+export default function Store() {
+  const [cart, setCart] = useState([]);
+  const [address, setAddress] = useState("");
+  const [phone, setPhone] = useState("");
+
+  const addToCart = (product) => {
+    setCart([...cart, product]);
+  };
+
+  const checkout = () => {
+    // Placeholder: integrate Stripe and M-Pesa API calls here
+    alert(`Order placed! Delivery to ${address}. Total: KES ${
+      cart.reduce((t, p) => t + p.price, 0)
+    }`);
+    setCart([]);
+    setAddress("");
+    setPhone("");
+  };
+
+  return (
+    <div className="p-6 max-w-5xl mx-auto">
+      <h1 className="text-3xl font-bold mb-6">Maholavello Wooden Store</h1>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {products.map((product) => (
+          <Card key={product.id}>
+            <img
+              src={product.image}
+              alt={product.name}
+              className="h-48 w-full object-cover rounded-t-2xl"
+            />
+            <CardContent>
+              <h2 className="text-xl font-semibold">{product.name}</h2>
+              <p>KES {product.price}</p>
+              <Button onClick={() => addToCart(product)} className="mt-2">
+                Add to Cart
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <div className="mt-8 p-4 rounded-xl shadow-xl bg-white">
+        <h2 className="text-2xl font-bold mb-4">Checkout</h2>
+        <p className="mb-2">Items in Cart: {cart.length}</p>
+        <p className="mb-4 font-semibold">
+          Total: KES {cart.reduce((t, p) => t + p.price, 0)}
+        </p>
+        <Input
+          placeholder="Delivery Address"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          className="mb-2"
+        />
+        <Input
+          placeholder="Phone Number"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          className="mb-4"
+        />
+        <Button onClick={checkout} className="bg-green-600 hover:bg-green-700">
+          Pay with Visa / M-Pesa
+        </Button>
+      </div>
+    </div>
+  );
+}
